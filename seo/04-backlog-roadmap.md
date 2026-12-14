@@ -31,8 +31,8 @@ Impact = expected effect on qualified leads. Confidence = how sure we are of the
 
 | # | Item | Status | Impact | Effort | Confidence | Dependencies / risk |
 |---|---|---|---|---|---|---|
-| 20 | Merge PR after deploy-preview review (forms ✅ verified by owner; GA4 events ✅ verified in Realtime; key events pending 12-15) | 🔒 owner merge | Critical | Low | High | Owner |
-| 21 | GSC Domain property: submit sitemap, request indexing of `/`, `/houston/`, `/demolition/` | 🔒 after merge | High | Low | High | #20 |
+| 20 | Merge PR after deploy-preview review (forms ✅ verified by owner; GA4 events ✅ verified in Realtime; key events pending 12-15) | ✅ merged + deployed 2026-12-14 (key events pending) | Critical | Low | High | Owner |
+| 21 | GSC Domain property (⏳ owner, now unblocked): submit sitemap, request indexing of `/`, `/houston/`, `/demolition/` | 🔒 after merge | High | Low | High | #20 |
 | 22 | Houston photos → galleries (pipeline ✅ ready: `11-project-photos.md`) | 🔒 owner photos | Medium | Low | High | Owner |
 | 23 | Houston GBP creation + citations (07 doc) | 🔒 approval | High | Medium | Medium | Owner approval, verification |
 | 24 | Accessibility: colour contrast + label/name mismatch (Lighthouse A11y 96) | ⏳ | Low | Low | High | none |
