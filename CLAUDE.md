@@ -19,13 +19,16 @@ Work proactively and from evidence, as an ongoing campaign rather than a one-off
 | Email | `dsantallana@twoguysonejob.org` (**.org is correct**; website stays .com) | Owner confirmed |
 | Founded | 2021, San Antonio | JSON-LD |
 | Address | No street address published. Never publish the owner's residential address | Owner |
-| Insurance | **$1M general liability**, approved for publication. Do NOT imply workers' comp, licenses or other policies | Owner confirmed |
+| Insurance | **$1M general liability** and **"Certificate of insurance available on request"**, both approved for publication. Do NOT imply workers' comp, licenses or other policies | Owner confirmed |
 | Credentials | Texas HUB certified, SAM registered, minority-owned | Site |
 | Houston (primary) | Daniel. **Assembly/installation only**: playsets, swing sets, playground equipment, gazebos, pergolas, trampolines, outdoor structures, furniture, fitness equipment, basketball hoops, handyman, commercial furniture/equipment. Marketing radius ≈ 20 mi around ZIP 77063 (not a guarantee; farther case by case) | Owner |
 | San Antonio (secondary, preserve) | Frankie. Demolition, excavation/site clearing, junk/debris removal, fencing, commercial/government. Do not remove or weaken | Owner |
 | Brands | Backyard Discovery, Gorilla Playsets, KidKraft (primary); Lifetime (a handful). No Yardistry. **No claims of certification, authorized-installer status or partnership** | Owner |
 | GBP | One verified profile (believed SA): https://share.google/Is62tw3RyjiDjwjsA. Categories: Demolition Contractor (primary), General Contractor, Excavating Contractor, Debris Removal Service. Do not modify it or create a Houston profile without approval | Owner |
-| Reviews | 30+ five-star on Thumbtack. Only 3 testimonials verified as real (Samantha M., Biyaya P., Zayed E.). Marcus T., Linda R., James V. from the old site are **unverified: do not publish** | Thumbtack; see `seo/06-open-questions.md` |
+| Reviews | 30+ five-star on Thumbtack. Six real testimonials on the site: Samantha M., Biyaya P., Zayed E. (Thumbtack) and Marcus T., Linda R., James V. (owner confirmed genuine 2026-12-14; source not stated, so don't label them "via Thumbtack"). **Never add or alter testimonials, names or ratings** | Owner |
+| Roofing | **Not offered.** Removed everywhere; `/roofing` returns 404 (custom page). Don't advertise it or redirect roofing traffic to other services | Owner 2026-12-14 |
+| Christmas light installation | Keep as a **seasonal** service (owner 2026-12-14). It wasn't on the site before; now listed modestly on `/houston/handyman-services/#christmas-lights` and in the quote form. Market and details are unconfirmed, so don't expand it without owner input | Owner |
+| Affiliate links | None. Don't add affiliate links, disclosures or monetization without separate approval. Ordinary helpful manufacturer links are fine | Owner |
 
 ## 3. Hosting and deployment (owner-confirmed 2026-12-14)
 
@@ -46,6 +49,8 @@ Work proactively and from evidence, as an ongoing campaign rather than a one-off
   - San Antonio: `/demolition/`, `/junk-removal/`, `/fencing-services/`, `/site-clearing/`, `/commercial/`
   - Company: `/about/`, `/faq/`, `/request-a-quote/`, `/thank-you/` (noindex)
   - The San Antonio and `/request-a-quote/` URLs reuse the old Wix URLs that still have GSC impressions.
+- **Project photos:** real job photos only (no stock or AI). Run `python3 site-src/add_photos.py <folder>/captions.csv`, which strips EXIF/GPS, resizes to 1600 px WebP into `assets/img/projects/` and registers them in `site-src/photos.json`. Pages show them via `{{gallery:TAG|Heading}}`, which renders nothing until a photo has that tag. See `seo/11-project-photos.md`.
+- `404.html` is generated from `site-src/pages/404.html` (noindex, no canonical). Netlify serves it for unknown paths.
 - **Quote form: Netlify Forms** (`name="quote"`, honeypot `company_website`), AJAX POST to `/`. `generate_lead` fires **only on a 2xx response**; errors show a phone/email fallback and fire `quote_form_error`. Without JS, the form posts to `/thank-you/`.
 - **Analytics: GA4 `G-1VEKW4QYQM` via gtag.js only.** GTM-NGCGFXXV contains only that same GA4 tag. **Do not add GTM as well** (double counting). Events: `click_to_call`, `email_click`, `quote_form_start`, `generate_lead`, `quote_form_error`. Each page sets a `content_group`. See `seo/09-measurement-plan.md`.
 - JSON-LD per page: the HomeAndConstructionBusiness (`/#business`), WebSite, WebPage, BreadcrumbList and Service entities, plus FAQPage, which is generated only from visible `.faq-c` blocks. No third-party ratings or review markup.
@@ -92,12 +97,13 @@ Every significant recommendation states expected impact, effort, confidence, dep
 - **SEO Rank Fixer (MCP)**: Free plan (don't upgrade), site id `8958bbe8-6d6b-4948-bbc3-fb626d185211`. Use `scan_page`, `site_audit`, `keyword_explorer` (3/day). No GSC link.
 - **Google Search Console**: the owner exports. URL-prefix property (www) has 16 months of history; the Domain property is new. Baseline: `seo/08-gsc-baseline.md`.
 - **GA4**: property "Two Guys One Job Website", `G-1VEKW4QYQM`, Central time, USD, Enhanced Measurement on.
-- **Netlify Forms**: form detection and email notifications must be enabled in the Netlify UI (owner). Pricing checked 2026-12-14; see `seo/09-measurement-plan.md`.
-- The cloud environment allowlists twoguysonejob.com, www, twoguysonejob.vercel.app, googletagmanager, support.google.com and docs.netlify.com.
+- **Netlify Forms**: form detection is ON and email notifications for any form go to dsantallana@twoguysonejob.org (owner, 2026-12-14). Verified end-to-end on Deploy Preview #1: success message, email received, submission in the dashboard. The Netlify plan and its submission allowance are still unconfirmed.
+- **GA4 verified in Realtime** (owner, 2026-12-14, preview): page_view, form_start, quote_form_start, generate_lead, click_to_call. Next: mark `generate_lead` and `click_to_call` as key events (once per event, no default value), never `form_submit`. Don't create duplicate events or triggers in GA4/GTM.
+- The cloud environment allowlists twoguysonejob.com, www, twoguysonejob.vercel.app, deploy-preview-1--twoguysonejob.netlify.app, googletagmanager, support.google.com and docs.netlify.com.
 - PageSpeed API quota is often exhausted; use local Lighthouse. WebSearch is fine for SERP and competitor research.
 
 ## 9. Documentation
 
 All internal SEO docs live in `seo/` (blocked from the public site by `_redirects`):
-`README.md` index · `01-audit-baseline.md` · `02-competitors.md` · `03-keywords.md` · `04-backlog-roadmap.md` · `05-changelog.md` · `06-open-questions.md` · `07-houston-local-strategy.md` · `08-gsc-baseline.md` · `09-measurement-plan.md` · `10-vercel-retirement.md` · `reports/` (weekly reports, use `reports/TEMPLATE.md`).
+`README.md` index · `01-audit-baseline.md` · `02-competitors.md` · `03-keywords.md` · `04-backlog-roadmap.md` · `05-changelog.md` · `06-open-questions.md` · `07-houston-local-strategy.md` · `08-gsc-baseline.md` · `09-measurement-plan.md` · `10-vercel-retirement.md` · `11-project-photos.md` · `reports/` (weekly reports, use `reports/TEMPLATE.md`).
 Update `05-changelog.md` with every change and `04-backlog-roadmap.md` as items move.

@@ -31,13 +31,16 @@ Impact = expected effect on qualified leads. Confidence = how sure we are of the
 
 | # | Item | Status | Impact | Effort | Confidence | Dependencies / risk |
 |---|---|---|---|---|---|---|
-| 20 | Merge PR after deploy-preview review; enable Netlify form detection + email notification; GA4 key events | 🔒 owner | Critical | Low | High | Owner |
+| 20 | Merge PR after deploy-preview review (forms ✅ verified by owner; GA4 events ✅ verified in Realtime; key events pending 12-15) | 🔒 owner merge | Critical | Low | High | Owner |
 | 21 | GSC Domain property: submit sitemap, request indexing of `/`, `/houston/`, `/demolition/` | 🔒 after merge | High | Low | High | #20 |
-| 22 | Houston photos → replace shared photos on Houston pages; add a project gallery | 🔒 owner photos | Medium | Low | High | Owner |
+| 22 | Houston photos → galleries (pipeline ✅ ready: `11-project-photos.md`) | 🔒 owner photos | Medium | Low | High | Owner |
 | 23 | Houston GBP creation + citations (07 doc) | 🔒 approval | High | Medium | Medium | Owner approval, verification |
 | 24 | Accessibility: colour contrast + label/name mismatch (Lighthouse A11y 96) | ⏳ | Low | Low | High | none |
 | 25 | Content: "how to prepare your yard for a playset" and "gazebo kit assembly: what to expect", with real job data | 💡 | Medium | Medium | Medium | Photos/facts |
 | 26 | Weekly report from GSC Domain property + GA4 | ⏳ after merge | n/a | Low | High | #21 |
+
+| 27 | Houston phone number on `/houston/*` (if owner approves a separate number) | 🔒 owner | Medium | Low | Medium | GBP decision |
+| 28 | `sms:` "Text photos" link with its own GA4 event (mobile CTR 7.9% vs desktop 2%) | 💡 | Medium | Low | Medium | Owner OK on a new event |
 
 ## Roadmap
 

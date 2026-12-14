@@ -20,6 +20,12 @@
 
 Enhanced Measurement's automatic `form_submit` fires on any submit attempt, including failures. **Do not mark `form_submit` as a key event.** Mark `generate_lead` and `click_to_call` instead (GA4 → Admin → Events / Key events). This meets the owner rule "do not count unsuccessful form submissions as conversions".
 
+**Verified by the owner on Deploy Preview #1 (2026-12-14):**
+- GA4 Realtime showed page_view, first_visit, session_start, user_engagement, form_start, quote_form_start, **generate_lead** and **click_to_call**.
+- A Netlify test submission showed the success message, the email notification arrived, and the entry appeared in the Forms dashboard.
+
+The custom events may take up to 24–48 h to appear under Admin → Events. Then mark `generate_lead` and `click_to_call` as key events: once per event, no default value.
+
 Validated locally (Playwright, 2026-12-14): a mocked 200 response gave `quote_form_start` + `generate_lead` and a success message. A mocked 500 gave `quote_form_error` and an error message with phone/email fallback, with **no** `generate_lead`. An empty submit sent nothing and fired no event.
 
 Traffic sources come from GA4's standard acquisition reports. Service-page performance comes from the `content_group` and landing-page reports.
@@ -32,7 +38,8 @@ Traffic sources come from GA4's standard acquisition reports. Service-page perfo
   - Legacy plans (Starter) allow 100 submissions per site per month, after which the Forms add-on is needed.
   - On any plan, if a Free-plan account exhausts its 300 monthly credits (bandwidth/builds), **sites pause until next month**. This small static site is unlikely to hit that, but watch the usage page.
   - **Owner: confirm which plan the account is on** (Netlify → Team → Billing).
-- **Owner actions required in the Netlify UI** (they can't be done from the repo):
+- **Done by owner 2026-12-14:** form detection enabled, email notification (any form) → dsantallana@twoguysonejob.org, end-to-end test passed on the preview. Steps kept below for reference.
+- Netlify UI steps:
   1. Site configuration → Forms → **Enable form detection**, then redeploy. Forms are detected at deploy time.
   2. Forms → Form notifications → Add notification → **Email notification** → `dsantallana@twoguysonejob.org`, form `quote`.
   3. Optional: turn on Netlify's built-in spam filtering (Akismet). The honeypot is already in the markup.

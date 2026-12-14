@@ -30,3 +30,15 @@ The owner authorized this work: Netlify Git-linked, GA4 ID, Netlify Forms, .org 
 | Docs: CLAUDE.md, `07-houston-local-strategy.md`, `08-gsc-baseline.md`, `09-measurement-plan.md`, `10-vercel-retirement.md` | Continuity | |
 
 Not changed: `twoguysonejob.html` (301'd), `vercel.json`, the GBP, DNS, the Vercel project.
+
+## 2026-12-14 (third round): owner decisions applied to PR #1 (not merged)
+
+| Change | Why | Validation |
+|---|---|---|
+| Restored testimonials Marcus T. (junk removal), Linda R. (demolition), James V. (commercial), verbatim; all six on /about/ | Owner confirmed genuine | Build OK |
+| `/roofing` and `/roofing/*` → custom 404 (was 301 to quote page); new noindex `404.html` with "we don't offer roofing" | Roofing not offered; don't send roofing traffic to unrelated pages | redirect-parser OK; preview check |
+| "Certificate of insurance on request" in trust pills, form note, footer and insurance FAQs | Owner approved | Build OK |
+| Christmas light installation: seasonal section on `/houston/handyman-services/` + "Seasonal" option in quote form + llms.txt | Owner: keep as seasonal (it was not on the previous site) | Build OK |
+| Photo pipeline: `site-src/add_photos.py` (EXIF/GPS strip, 1600 px WebP), `site-src/photos.json`, `{{gallery:TAG\|Heading}}` on 14 service pages (hidden until photos exist); `seo/11-project-photos.md` | Prepare for real Houston photos | Tested with a synthetic image (rotation, GPS removed, address guard); test files removed |
+| Meta descriptions: "Free same-day quotes" → "Free quotes, usually same day" (3 pages) | Avoid overclaiming | Build OK |
+| Docs: CLAUDE.md, 06, 07 (GBP eligibility + phone recommendation with Google guideline quote), 09 (owner verification), 10 (Vercel regex/308 details) | Continuity | n/a |

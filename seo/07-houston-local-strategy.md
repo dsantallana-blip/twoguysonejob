@@ -35,14 +35,25 @@ The old site listed The Woodlands, Conroe, League City and Baytown. They're outs
 
 TGOJ appears to qualify: Daniel is in Houston and Frankie in San Antonio, with different services, about 200 miles apart. Google decides eligibility at verification, which usually means a video of the business's tools and vehicle, plus proof of operation in Houston.
 
-**Proposal (needs owner approval; nothing created):**
+**Eligibility assessment (2026-12-14):** likely eligible, based on the owner's facts:
+- Separate staff: Daniel in Houston, Frankie in San Antonio.
+- A separate service area about 200 miles away, with each area within about 2 hours' drive of its base.
+- A real place of operation in Houston, hidden as a service-area business.
+
+Google confirms eligibility only at verification. **Risks:** suspension if Google judges the two profiles duplicates (shared phone, identical categories, or the Houston base is a virtual or unstaffed address). Mitigation: distinct phone, distinct services and categories, a real base, and real Houston photos.
+
+**Proposal (needs owner approval; nothing created; San Antonio profile untouched):**
 
 1. Create a second profile "Two Guys One Job", hidden address (Daniel's Houston base, used only for verification), and a service area with about 10–20 of the in-radius cities/ZIPs above.
 2. **Categories: verify the exact names in the GBP category picker before choosing.**
    - Primary candidate: the closest available assembly/installation category, e.g. "Handyman" or a furniture-assembly or playground-equipment category if one exists.
    - Secondary candidates: "Furniture assembly", "Gazebo builder", "Playground equipment supplier" (only if it allows installation-only businesses).
    - Do **not** reuse the San Antonio demolition categories.
-3. Phone: ideally a Houston number (713/281/832) that forwards to Daniel. The 210 number works but weakens local relevance. Keep the same number on the profile, the site and citations once chosen (needs owner decision).
+3. **Phone (recommendation; owner decision pending).** Get a separate local Houston number (713/281/832) that rings Daniel directly.
+   - Google's guideline: "Provide a phone number that connects to your individual business location… Use a local phone number instead of a central call center helpline number whenever possible… The phone number must be under the direct control of the business" (support.google.com/business/answer/3038177, checked 2026-12-14).
+   - Using the San Antonio 210 number on both profiles makes them look like one business, raising the risk that they're treated as duplicates. It also routes Houston callers to a San Antonio line.
+   - Options: a second mobile line or eSIM on Daniel's phone, or a VoIP number the business controls. Avoid call-tracking numbers as the primary number, and premium numbers.
+   - If approved, the site would show the Houston number on `/houston/*` pages and the 210 number on San Antonio pages. That's a small change to `build.py`, and the GA4 `click_to_call` `page_path` would then separate the markets.
 4. Website link: `https://twoguysonejob.com/houston/` (with UTM `?utm_source=google&utm_medium=organic&utm_campaign=gbp-houston`).
 5. Services list, as on the site: playset assembly, swing set installation, gazebo, pergola, trampoline, basketball hoop, furniture, fitness equipment, handyman/TV mounting, commercial installation. No prices unless approved.
 6. Photos: only real Houston jobs (geotag not required). Aim for 10+ at launch, then 2–4 a week.

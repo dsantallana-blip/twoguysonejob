@@ -29,10 +29,20 @@ Ready-to-apply snippet for option B (**not committed; needs approval**):
   "outputDirectory": ".",
   "framework": null,
   "redirects": [
-    { "source": "/:path*", "has": [{ "type": "host", "value": "twoguysonejob.vercel.app" }],
+    { "source": "/:path*", "has": [{ "type": "host", "value": "twoguysonejob\\.vercel\\.app" }],
       "destination": "https://twoguysonejob.com/:path*", "permanent": true }
   ]
 }
 ```
 
-Preview deployments on other `*.vercel.app` hosts would be unaffected (the rule matches only the production alias).
+Notes (Vercel docs, checked 2026-12-14):
+- The `has.host` value is a regular expression, so the dots are escaped.
+- `permanent: true` returns **308**. Google treats 308 like 301.
+- Per-deployment and preview URLs (`twoguysonejob-git-…vercel.app`) don't match this rule. That's harmless, because each page's canonical points to the apex.
+- Alternative without code: Vercel dashboard → Project → Settings → Domains → Edit `twoguysonejob.vercel.app` → redirect. This only works if Vercel allows redirecting the production alias to an external domain. Check in the dashboard.
+- Netlify ignores `vercel.json`, and `_redirects` already returns 404 for `/vercel.json` on the live site. So the change affects only Vercel.
+- Rollback: revert the commit. The project, history and account are untouched.
+
+**Implementation is ready as a one-line config change once the owner approves. It is not applied.**
+
+Sources: https://vercel.com/docs/routing/redirects/configuration-redirects , https://johnkavanagh.co.uk/articles/redirect-a-default-vercel-subdomain-to-your-custom-domain/
