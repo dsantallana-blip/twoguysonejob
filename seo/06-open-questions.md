@@ -1,16 +1,23 @@
-# Open questions for the owner
+# Open questions and owner actions
 
-| # | Question | Why it matters | Blocks |
+Answered 2026-12-14 (see CLAUDE.md §2–3): Netlify linked to GitHub; GA4 ID; Netlify Forms approved; .org email; GBP URL and categories; $1M GL; services split by city; Houston radius; multi-page approved; Vercel to retire with approval; brands.
+
+## Decisions needed
+
+| # | Question | Why | Blocks |
 |---|---|---|---|
-| 1 | Is the Netlify site linked to this GitHub repo? If yes, which branch and publish directory? If not, how do you deploy (drag-and-drop)? | `/twoguysonejob.html` 404s on Netlify, so the live site isn't a full build of this repo. Merging may not change anything live | All deployments |
-| 2 | Can you share Search Console data (Performance export, 16 months: queries + pages; Pages/indexing report), or link GSC in SEO Rank Fixer (free)? | No performance baseline exists | Baseline, striking-distance work, title rewrite |
-| 3 | Do you have a GA4 property? Send the Measurement ID (G-…) | The site loads a placeholder, so nothing is tracked | Lead measurement |
-| 4 | Approve replacing the mailto-only quote form with a real form (e.g. Netlify Forms, free up to 100 submissions/month, email notification to you)? | The current form shows "Request sent!" even when no email was sent | CRO |
-| 5 | Should the public email be `@twoguysonejob.org` or `.com`? | Entity consistency for Google and AI | Schema, citations |
-| 6 | Google Business Profile URL? Which categories and service areas? Do you have Houston-area jobs/photos? | Map Pack is the main local lead source; the site's "Google profile" link is broken | Local SEO |
-| 7 | Confirm insurance ($1M general liability?) and whether to publish the amount | Trust signal; must be accurate | Copy |
-| 8 | Services in your brief but not on the site: basketball hoop installation, general handyman, commercial furniture/equipment installation. Offer these? Conversely, keep demolition/junk/fencing prominent? | Page plan and keyword targets | Service pages |
-| 9 | Which Houston suburbs do you actually serve? (Katy, Sugar Land, Cypress, Woodlands, Spring, Tomball, Pearland, Friendswood, League City, Clear Lake, Missouri City, Pasadena, Humble, Kingwood, Richmond) | Avoid misleading coverage claims | Local pages |
-| 10 | Approve moving to real service URLs (multi-page site, no existing URL removed)? | Required to rank for individual services | Service pages |
-| 11 | Keep or shut down the Vercel deployment (`twoguysonejob.vercel.app`)? | Duplicate copy of the site | Cleanup |
-| 12 | Which brands do you assemble most (Backyard Discovery, Gorilla, KidKraft, Costco/Sam's gazebos, Sunjoy…)? | High-intent brand + installation searches | Content |
+| 1 | **Approve merging the PR** after reviewing the Netlify deploy preview | Merging to `main` deploys production | Everything |
+| 2 | Are the testimonials from **Marcus T. (Houston junk), Linda R. (Bexar shed demo), James V. (SA commercial demo)** real reviews from real customers? If yes, where were they left? | Not republished until confirmed (FTC rule on fake reviews) | Social proof |
+| 3 | **Roofing**: `/roofing` had 343 impressions. It now 301s to `/request-a-quote/`. Do you offer roofing (or roofing estimates)? If not, the redirect stands | Accuracy | Redirect |
+| 4 | Pages say "certificate of insurance on request". OK? | Commercial pages | Copy |
+| 5 | The handyman page says **no plumbing or electrical work**. Correct? | Accuracy | Copy |
+| 6 | Send real **Houston job photos** (playsets, gazebos, trampolines, hoops) | Houston pages use the few photos we have | Houston pages, GBP |
+| 7 | Approve creating a **Houston GBP** (see `07-houston-local-strategy.md`) and decide on a Houston phone number | Map Pack visibility in Houston | Local SEO |
+| 8 | Approve the **Vercel 301** (`10-vercel-retirement.md`, option B) | Remove the duplicate | Cleanup |
+| 9 | Which Netlify plan is the account on (credit-based vs legacy Starter)? | Form submission limits | Forms |
+
+## Owner actions (Netlify / Google UI; can't be done from the repo)
+
+1. Netlify → Forms → **enable form detection**. Add an **email notification** to dsantallana@twoguysonejob.org for form `quote`. Redeploy, then test on the deploy preview.
+2. GA4 → mark **`generate_lead`** and **`click_to_call`** as key events. Don't mark `form_submit`.
+3. After merge, in GSC (Domain property): submit `https://twoguysonejob.com/sitemap.xml`, remove any old sitemap, URL-inspect `/`, `/houston/` and `/demolition/` and request indexing.

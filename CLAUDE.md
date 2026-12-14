@@ -9,39 +9,46 @@ Act as senior SEO strategist, technical SEO engineer, local-search specialist, c
 Goal: more **qualified organic leads, booked jobs and revenue**, not raw traffic. Prioritize high-intent local searches from people ready to hire.
 Work proactively and from evidence, as an ongoing campaign rather than a one-off audit.
 
-## 2. Business facts (verified sources noted)
+## 2. Business facts (owner-confirmed 2026-12-14 unless noted)
 
 | Fact | Value | Source / status |
 |---|---|---|
 | Legal name | Two Guys One Job LLC | Site, JSON-LD |
-| Canonical site URL | `https://twoguysonejob.com/` (apex) | Live: `www` 301-redirects to apex (checked 2026-12-14) |
-| Phone / text | 210-827-2125 (San Antonio area code) | Site |
-| Email shown on site | `dsantallana@twoguysonejob.org` (**.org**, not .com) | Site. **Unconfirmed whether intended**: see `seo/06-open-questions.md` |
-| Founded | 2021 | JSON-LD |
-| Address in markup | San Antonio, TX (no street address published) | JSON-LD |
-| Credentials claimed on site | Fully insured, Texas HUB certified, SAM registered | Site. "$1M general liability" is **not yet confirmed**: do not publish until owner confirms |
-| Markets | Primary: Houston and surrounding areas. Secondary: San Antonio (preserve and improve) | Owner directive |
-| Services **on the live site** | Playset/swing set, trampoline, gazebo, pergola, furniture, fitness equipment assembly; TV mounting; shed/deck/interior/concrete/commercial demolition; junk removal; fence install and staining; site clearing; commercial/government work | Site, 2026-12-14 |
-| Services in owner brief but **not on site** | Basketball hoop installation, general handyman, commercial furniture/equipment installation | Confirm before publishing |
-| Reviews | "30+ five-star reviews on Thumbtack" (Thumbtack profile linked) | Site; third-party |
+| Canonical site URL | `https://twoguysonejob.com/` (apex; `www` 301s to apex) | Live check 2026-12-14 |
+| Phone / text | 210-827-2125 | Site |
+| Email | `dsantallana@twoguysonejob.org` (**.org is correct**; website stays .com) | Owner confirmed |
+| Founded | 2021, San Antonio | JSON-LD |
+| Address | No street address published. Never publish the owner's residential address | Owner |
+| Insurance | **$1M general liability**, approved for publication. Do NOT imply workers' comp, licenses or other policies | Owner confirmed |
+| Credentials | Texas HUB certified, SAM registered, minority-owned | Site |
+| Houston (primary) | Daniel. **Assembly/installation only**: playsets, swing sets, playground equipment, gazebos, pergolas, trampolines, outdoor structures, furniture, fitness equipment, basketball hoops, handyman, commercial furniture/equipment. Marketing radius ≈ 20 mi around ZIP 77063 (not a guarantee; farther case by case) | Owner |
+| San Antonio (secondary, preserve) | Frankie. Demolition, excavation/site clearing, junk/debris removal, fencing, commercial/government. Do not remove or weaken | Owner |
+| Brands | Backyard Discovery, Gorilla Playsets, KidKraft (primary); Lifetime (a handful). No Yardistry. **No claims of certification, authorized-installer status or partnership** | Owner |
+| GBP | One verified profile (believed SA): https://share.google/Is62tw3RyjiDjwjsA. Categories: Demolition Contractor (primary), General Contractor, Excavating Contractor, Debris Removal Service. Do not modify it or create a Houston profile without approval | Owner |
+| Reviews | 30+ five-star on Thumbtack. Only 3 testimonials verified as real (Samantha M., Biyaya P., Zayed E.). Marcus T., Linda R., James V. from the old site are **unverified: do not publish** | Thumbtack; see `seo/06-open-questions.md` |
 
-Never change contact details, publish prices, add services or claim service areas without owner approval.
+## 3. Hosting and deployment (owner-confirmed 2026-12-14)
 
-## 3. Hosting and deployment (verified 2026-12-14)
+- **Live host: Netlify, linked to this GitHub repo.** Production branch `main`, publish dir `.` (repo root), no build command. **Merging to `main` deploys to production.** PRs get Netlify deploy previews.
+- Domain registrar: Wix. Don't touch DNS.
+- **Vercel** also deploys this repo to `https://twoguysonejob.vercel.app` (a duplicate). Owner wants it retired, but **explicit approval is needed before disabling, deleting or redirecting it**. Keep the account, project and history. See `seo/10-vercel-retirement.md`.
+- `twoguysonejob.html` is a stale copy of the old single-page site. It's 301'd to `/` by `_redirects` (forced `!`). Don't edit it.
+- `_redirects` returns 404 for `/seo/*`, `/site-src/*`, `/CLAUDE.md`, `/vercel.json` and 301s the legacy Wix URLs. **The GitHub repo is public**: never commit secrets, customer data or anything confidential.
 
-- **Live host: Netlify** (`server: Netlify` header on twoguysonejob.com). Domain registrar: Wix.
-- **A Vercel project also deploys this repo** to `https://twoguysonejob.vercel.app` (GitHub deployment by `vercel[bot]`; repo homepage field). That copy is a full duplicate; its canonical tag points at the apex domain.
-- **Netlify does not appear to build from this repo.** `/twoguysonejob.html` (present in the repo root) returns 404 on Netlify, which suggests a manual upload of `index.html` only. Merging to `main` may therefore **not** update the live site. Confirm in the Netlify dashboard (Site configuration, Build & deploy, Continuous deployment) before assuming any deploy path.
-- No build step: a static site. `index.html` is a ~1.2 MB single file with all CSS, JS and images (base64) inline.
-- `twoguysonejob.html` is an older byte-identical copy of `index.html` (now stale). Do not edit it; it is 301'd to `/` by `_redirects`.
-- `_redirects` (Netlify) also returns 404 for `/seo/*`, `/CLAUDE.md` and `/vercel.json` so internal files never appear on the public site. **Note: the GitHub repo is public**, so anything committed here is readable by anyone. Never commit secrets, customer data or anything confidential.
+## 4. Site architecture (multi-page since branch `claude/gifted-faraday-rg9bw7`)
 
-## 4. Site architecture (important for SEO)
-
-- **One URL only.** "Pages" (home, assembly, demolition, junk, fencing, commercial, about, faq, contact) are `<div class="page">` views toggled by `showPage(id)` with `href="javascript:void(0)"` links. Google sees one page; service sections cannot rank on their own URLs.
-- The quote form (`handleSubmit`) **does not submit to a server**. It builds a `mailto:` link and shows "Request sent!" after 600 ms whether or not an email was sent.
-- Google Analytics tag is the placeholder `G-XXXXXXXXXX`, so **no analytics are collected**.
-- JSON-LD `@graph`: HomeAndConstructionBusiness, WebSite, FAQPage.
+- **Static multi-page site generated by `site-src/build.py`** (Python 3, stdlib only). Page sources: `site-src/pages/*.html`, which hold JSON front matter in a leading `<!-- -->` comment (path, title, description, crumbs, nav, content_group, service, noindex, page_type) plus body HTML with tokens `{{crumbs}}`, `{{trust}}`, `{{quote_form}}`, `{{quote_form_dark}}`, `{{cta:Heading|Text}}`.
+- **Edit sources, never the generated `*/index.html` files.** Then run `python3 site-src/build.py --check`, which rebuilds every page and `sitemap.xml` and validates titles, descriptions, h1, internal links, assets, JSON-LD and leftover tokens. Commit the generated output.
+- Shared assets: `assets/css/site.css`, `assets/js/site.js` (menu, lightbox, phone/email click tracking, quote form), `assets/img/*.webp`.
+- URLs (trailing slash, self-canonical):
+  - `/`
+  - Houston: `/houston/` (hub with `#service-area`) and `/houston/{playset-assembly, gazebo-pergola-assembly, trampoline-assembly, basketball-hoop-installation, furniture-assembly, fitness-equipment-assembly, handyman-services, commercial-installation}/`
+  - San Antonio: `/demolition/`, `/junk-removal/`, `/fencing-services/`, `/site-clearing/`, `/commercial/`
+  - Company: `/about/`, `/faq/`, `/request-a-quote/`, `/thank-you/` (noindex)
+  - The San Antonio and `/request-a-quote/` URLs reuse the old Wix URLs that still have GSC impressions.
+- **Quote form: Netlify Forms** (`name="quote"`, honeypot `company_website`), AJAX POST to `/`. `generate_lead` fires **only on a 2xx response**; errors show a phone/email fallback and fire `quote_form_error`. Without JS, the form posts to `/thank-you/`.
+- **Analytics: GA4 `G-1VEKW4QYQM` via gtag.js only.** GTM-NGCGFXXV contains only that same GA4 tag. **Do not add GTM as well** (double counting). Events: `click_to_call`, `email_click`, `quote_form_start`, `generate_lead`, `quote_form_error`. Each page sets a `content_group`. See `seo/09-measurement-plan.md`.
+- JSON-LD per page: the HomeAndConstructionBusiness (`/#business`), WebSite, WebPage, BreadcrumbList and Service entities, plus FAQPage, which is generated only from visible `.faq-c` blocks. No third-party ratings or review markup.
 
 ## 5. Safeguards (non-negotiable)
 
@@ -73,24 +80,24 @@ Every significant recommendation states expected impact, effort, confidence, dep
 
 ## 7. Validation checklist (run before every commit touching the site)
 
-1. Serve locally: `python3 -m http.server 8765` and load `/` in Playwright (Chromium is pre-installed; `require('playwright')`).
-2. Call `showPage(v)` for every view; confirm no JS errors and unchanged visible text unless the text change is intended.
-3. JSON-LD parses (`json.loads`) and matches visible content.
-4. `sitemap.xml` parses as XML; every `<loc>` is a canonical, 200, indexable URL on `https://twoguysonejob.com/`.
-5. `_redirects` parses: `npx`-installed `@netlify/redirect-parser` → `parseAllRedirects`.
-6. When adding pages: add them to `sitemap.xml` (or run `seo/tools/generate_sitemap.py`), self-canonical, unique title and meta description, internal links.
+1. `python3 site-src/build.py --check` exits 0.
+2. Serve locally with `python3 -m http.server 8765`. In Playwright (`require('playwright')`), load every sitemap URL plus `/thank-you/` and check: status 200, one h1, no JS errors, no horizontal scroll at 390 px, menu and lightbox work.
+3. Form: mock the POST to `/` with a 200 response, which should fire `generate_lead`. Mock a 500, which should show the error message, fire `quote_form_error` and **not** fire `generate_lead`. An empty submit should send nothing.
+4. JSON-LD parses and matches visible content. `sitemap.xml` parses, and every `<loc>` is canonical, 200 and indexable.
+5. `_redirects` parses: `@netlify/redirect-parser` → `parseAllRedirects`.
+6. Optional: Lighthouse (`npx lighthouse`, Chromium from `/opt/pw-browsers`).
 
 ## 8. Tools and integrations (status 2026-12-14)
 
-- **SEO Rank Fixer (MCP)**: connected, Free plan, site id `8958bbe8-6d6b-4948-bbc3-fb626d185211`. Works: `scan_page`, `site_audit`, `keyword_explorer` (3 lookups/day, top-3 idea numbers only). Not on Free: rank tracking, full fixes. **Search Console not linked** in it.
-- **Google Search Console**: no direct API access from cloud sessions. Use the owner's exports, or link GSC inside SEO Rank Fixer.
-- **SEO & GEO & AEO Optimizer (Automations.app)**: available as Claude skills (`automations-app-seo-geo-aeo-optimizer:*`), which are methodology/checklists, not data sources.
-- **Live site fetch**: this repo's cloud environment ("twoguysonejob") allowlists `twoguysonejob.com`, `www.twoguysonejob.com`, `twoguysonejob.vercel.app`.
-- **PageSpeed Insights API**: shared anonymous quota is often exhausted. Fall back to local Lighthouse (`npm i lighthouse`, Chromium at `/opt/pw-browsers`).
-- **WebSearch**: available for competitor/SERP research (results are a search engine's, not Google's exact SERP).
+- **SEO Rank Fixer (MCP)**: Free plan (don't upgrade), site id `8958bbe8-6d6b-4948-bbc3-fb626d185211`. Use `scan_page`, `site_audit`, `keyword_explorer` (3/day). No GSC link.
+- **Google Search Console**: the owner exports. URL-prefix property (www) has 16 months of history; the Domain property is new. Baseline: `seo/08-gsc-baseline.md`.
+- **GA4**: property "Two Guys One Job Website", `G-1VEKW4QYQM`, Central time, USD, Enhanced Measurement on.
+- **Netlify Forms**: form detection and email notifications must be enabled in the Netlify UI (owner). Pricing checked 2026-12-14; see `seo/09-measurement-plan.md`.
+- The cloud environment allowlists twoguysonejob.com, www, twoguysonejob.vercel.app, googletagmanager, support.google.com and docs.netlify.com.
+- PageSpeed API quota is often exhausted; use local Lighthouse. WebSearch is fine for SERP and competitor research.
 
 ## 9. Documentation
 
 All internal SEO docs live in `seo/` (blocked from the public site by `_redirects`):
-`README.md` index · `01-audit-baseline.md` · `02-competitors.md` · `03-keywords.md` · `04-backlog-roadmap.md` · `05-changelog.md` · `06-open-questions.md` · `reports/` (weekly reports, use `reports/TEMPLATE.md`).
+`README.md` index · `01-audit-baseline.md` · `02-competitors.md` · `03-keywords.md` · `04-backlog-roadmap.md` · `05-changelog.md` · `06-open-questions.md` · `07-houston-local-strategy.md` · `08-gsc-baseline.md` · `09-measurement-plan.md` · `10-vercel-retirement.md` · `reports/` (weekly reports, use `reports/TEMPLATE.md`).
 Update `05-changelog.md` with every change and `04-backlog-roadmap.md` as items move.

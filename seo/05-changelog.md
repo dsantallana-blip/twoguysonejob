@@ -10,3 +10,23 @@
 | (docs) | Add `CLAUDE.md`, `seo/` docs, `seo/tools/generate_sitemap.py` | Continuity across sessions | n/a |
 
 Not changed: page copy, title, description, contact details, form behaviour, analytics tag, `twoguysonejob.html`, `vercel.json`.
+
+## 2026-12-14 (second session): multi-page rebuild on branch `claude/gifted-faraday-rg9bw7` (not merged)
+
+The owner authorized this work: Netlify Git-linked, GA4 ID, Netlify Forms, .org email, $1M GL insurance, multi-page Houston architecture.
+
+| Change | Why | Validation |
+|---|---|---|
+| Static generator `site-src/build.py` and page sources in `site-src/pages/`. Generated 19 pages (18 in sitemap) | One-URL site couldn't rank for individual services | `build.py --check`: 0 errors |
+| Houston hub + 8 service pages (`/houston/...`) | Owner: Houston = assembly/installation | Playwright: 200, 1 h1, no overflow at 390 px |
+| San Antonio pages rebuilt **on their old Wix URLs** (`/demolition/`, `/junk-removal/`, `/fencing-services/`, `/site-clearing/`, `/request-a-quote/`) plus `/commercial/`, `/about/`, `/faq/`, `/thank-you/` (noindex) | These URLs have GSC impressions but 404 today | Same |
+| `_redirects`: 301s for `/book-online`, `/request-a-site-visit`, `/full-renovation-estimate`, `/service-page/*`, `/roofing`, `/contact`, `/assembly`; 404 for `/site-src/*` | Recover legacy URL equity and hide sources | redirect-parser: 13 rules, 0 errors |
+| Images extracted from base64 into `assets/img/*.webp` with width/height. CSS/JS moved to `assets/`. Fonts load non-blocking | Performance (old LCP 7.3 s) | Lighthouse mobile `/houston/playset-assembly/`: Perf 100, A11y 96, BP 100, SEO 100, LCP 1.5 s (local) |
+| GA4 `G-1VEKW4QYQM` (gtag only; GTM not added, since it contains only the same tag) plus events: click_to_call, email_click, quote_form_start, generate_lead (2xx only), quote_form_error | Measurement | Playwright with mocked 200/500 POST |
+| Netlify Forms quote form with honeypot, required fields, honest success/error messages and phone/email fallback | Old mailto form showed "sent" even when nothing was sent | Same |
+| Copy fixes: literal `{PHONE}`/`{EMAIL}` removed; "Upload your job photos" placeholder removed; "Licensed" and "Fully insured" → "$1M general liability"; "Google profile" link → real GBP; © year dynamic; Houston areas limited to ~20 mi of 77063 | Accuracy | Manual review |
+| 3 unverified testimonials (Marcus T., Linda R., James V.) **not carried over** | Possibly placeholders; FTC fake-review rule risk | Owner to confirm |
+| `llms.txt` rewritten; `seo/tools/generate_sitemap.py` removed (the builder writes the sitemap) | | |
+| Docs: CLAUDE.md, `07-houston-local-strategy.md`, `08-gsc-baseline.md`, `09-measurement-plan.md`, `10-vercel-retirement.md` | Continuity | |
+
+Not changed: `twoguysonejob.html` (301'd), `vercel.json`, the GBP, DNS, the Vercel project.
