@@ -1,10 +1,20 @@
-# Netlify redirect rules (https://docs.netlify.com/routing/redirects/)
-# www -> apex and http -> https are already handled by Netlify's domain settings.
+# Netlify redirects. Validate with @netlify/redirect-parser before committing.
 
-# Duplicate copy of the homepage: consolidate onto the canonical URL.
+# Stale duplicate of the old single-page site (file still in repo; forced so it can't shadow)
 /twoguysonejob.html  /  301!
 
-# Internal SEO documentation and repository config are not part of the public website.
+# Legacy Wix URLs with Google Search Console impressions (www.twoguysonejob.com property)
+/book-online                             /request-a-quote/  301
+/request-a-site-visit                    /request-a-quote/  301
+/full-renovation-estimate                /request-a-quote/  301
+/service-page/full-renovation-estimate   /request-a-quote/  301
+/service-page/junk-removal               /junk-removal/     301
+/roofing                                 /request-a-quote/  301
+/contact                                 /request-a-quote/  301
+/assembly                                /houston/          301
+
+# Internal files: never serve publicly
 /seo/*        /404  404!
+/site-src/*   /404  404!
 /CLAUDE.md    /404  404!
 /vercel.json  /404  404!
