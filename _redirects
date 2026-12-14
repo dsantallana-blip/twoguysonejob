@@ -2,7 +2,7 @@
 # www -> apex and http -> https are already handled by Netlify's domain settings.
 
 # Duplicate copy of the homepage: consolidate onto the canonical URL.
-/twoguysonejob.html  /  301
+/twoguysonejob.html  /  301!
 
 # Internal SEO documentation and repository config are not part of the public website.
 /seo/*        /404  404!
