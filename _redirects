@@ -9,12 +9,16 @@
 /full-renovation-estimate                /request-a-quote/  301
 /service-page/full-renovation-estimate   /request-a-quote/  301
 /service-page/junk-removal               /junk-removal/     301
-/roofing                                 /request-a-quote/  301
 /contact                                 /request-a-quote/  301
 /assembly                                /houston/          301
 
+# Roofing is not offered (owner, 2026-12-14). Return a real 404 with the custom page instead of
+# redirecting roofing searchers to an unrelated service page.
+/roofing      /404.html  404!
+/roofing/*    /404.html  404!
+
 # Internal files: never serve publicly
-/seo/*        /404  404!
-/site-src/*   /404  404!
-/CLAUDE.md    /404  404!
-/vercel.json  /404  404!
+/seo/*        /404.html  404!
+/site-src/*   /404.html  404!
+/CLAUDE.md    /404.html  404!
+/vercel.json  /404.html  404!

@@ -14,6 +14,10 @@ HTML comment, then the page body. Tokens available in bodies:
     {{quote_form_dark}}   quote form, inside a dark .qbox
     {{cta:Heading|Text}}  orange call-to-action band
     {{trust}}             trust pills (insurance, HUB, SAM, free estimates)
+    {{gallery:KEY|Heading}}  real project photos tagged KEY in site-src/photos.json;
+                          renders NOTHING when no photo has that tag yet
+
+Project photos: see seo/11-project-photos.md (add_photos.py optimizes and registers them).
 
 FAQ structured data is generated ONLY from visible .faq-c blocks on the page,
 so the markup always matches what visitors see.
@@ -27,6 +31,7 @@ from datetime import date
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = ROOT / "site-src" / "pages"
+PHOTOS = ROOT / "site-src" / "photos.json"
 BASE = "https://twoguysonejob.com"
 GA4_ID = "G-1VEKW4QYQM"
 PHONE_DISPLAY = "210-827-2125"
@@ -35,6 +40,7 @@ EMAIL = "dsantallana@twoguysonejob.org"
 GBP_URL = "https://share.google/Is62tw3RyjiDjwjsA"
 THUMBTACK = "https://www.thumbtack.com/tx/san-antonio/handyman/two-guys-one-job/service/453751895149928453"
 INSURANCE = "$1M general liability insurance"
+COI = "Certificate of insurance available on request"
 
 HOUSTON_AREAS = [  # within ~20 miles (straight line) of ZIP 77063 — see seo/07-houston-local-strategy.md
     "Houston", "Bellaire", "West University Place", "Sugar Land", "Missouri City", "Stafford",
@@ -86,6 +92,7 @@ SERVICE_OPTIONS = {
         "Demolition (shed, deck, interior, concrete)", "Junk / debris removal", "Fence installation or staining",
         "Site clearing", "Commercial / government project", "Assembly (San Antonio)",
     ],
+    "Seasonal": ["Christmas light installation"],
 }
 
 
@@ -126,7 +133,7 @@ def quote_form(dark=False):
   <div class="phint fgroup">📷 <span><strong>Photos = faster quote.</strong> After you send this, text photos to <a href="tel:{PHONE_TEL}" data-loc="form_hint"><strong style="color:var(--accent)">{PHONE_DISPLAY}</strong></a>.</span></div>
   <div class="fstatus" role="status" aria-live="polite"></div>
   <button type="submit" class="btn-sub">Send My Quote Request →</button>
-  <p class="fnote fgroup">Free estimates · No obligation · Insured ({INSURANCE}) · We never share your information.</p>
+  <p class="fnote fgroup">Free estimates · No obligation · {INSURANCE} (certificate on request) · We never share your information.</p>
   </div>
 </form>'''
     form = form.replace("{{id}}", "{id}")
@@ -146,7 +153,31 @@ def cta(heading, text):
 
 
 TRUST = ('<div class="trust-row"><span>✓ Insured — $1M general liability</span><span>✓ TX HUB certified</span>'
-         '<span>✓ SAM registered</span><span>✓ Free estimates</span><span>✓ Owner-operated since 2021</span></div>')
+         '<span>✓ Certificate of insurance on request</span><span>✓ SAM registered</span><span>✓ Free estimates</span><span>✓ Owner-operated since 2021</span></div>')
+
+
+def load_photos():
+    if not PHOTOS.exists():
+        return []
+    return json.loads(PHOTOS.read_text(encoding="utf-8"))["photos"]
+
+
+def gallery(key, heading):
+    """Section of real project photos tagged `key`; empty string if there are none."""
+    items = [p for p in load_photos() if key in p.get("tags", [])]
+    if not items:
+        return ""
+    figs = []
+    for p in items:
+        src = "/assets/img/projects/" + p["file"]
+        cap = esc(p["caption"]) + (f' <span class="pcity">{esc(p["city"])}</span>' if p.get("city") else "")
+        figs.append(f'<figure class="pfig"><button class="gbtn" data-lb="{src}" data-label="{esc(p["caption"])}">'
+                    f'<img src="{src}" alt="{esc(p["alt"])}" width="{p["width"]}" height="{p["height"]}" loading="lazy" decoding="async"></button>'
+                    f'<figcaption>{cap}</figcaption></figure>')
+    return (f'<div class="sec bg-fog"><div class="sec-in"><div class="tc mb32"><div class="slabel"><div class="ln"></div>'
+            f'<span>Real Projects</span></div><h2 class="st" style="color:var(--black)">{esc(heading)}</h2>'
+            f'<p style="color:var(--ash);margin-top:8px">Photos of our own completed jobs.</p></div>'
+            f'<div class="pgallery">{"".join(figs)}</div></div></div>')
 
 
 def crumbs_html(crumbs):
@@ -186,6 +217,7 @@ def render(meta, body):
     body = re.sub(r"\{\{quote_form\}\}", lambda m: next_form(False), body)
     body = re.sub(r"\{\{cta:(.*?)\|(.*?)\}\}", lambda m: cta(m.group(1), m.group(2)), body)
     body = body.replace("{{trust}}", TRUST)
+    body = re.sub(r"\{\{gallery:([a-z0-9-]+)\|(.*?)\}\}", lambda m: gallery(m.group(1), m.group(2)), body)
 
     graph = [BUSINESS, {
         "@type": "WebSite", "@id": f"{BASE}/#website", "url": f"{BASE}/", "name": "Two Guys One Job",
@@ -227,7 +259,7 @@ def render(meta, body):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="{robots}">
-<link rel="canonical" href="{url}">
+{"" if noindex else f'<link rel="canonical" href="{url}">'}
 <meta name="theme-color" content="#D4691E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Two Guys One Job LLC">
@@ -325,7 +357,7 @@ def render(meta, body):
   </div>
   <div class="fbot">
     <span>© <span id="yr">{date.today().year}</span> Two Guys One Job LLC · Houston &amp; San Antonio, TX · Est. 2021</span>
-    <span>Insured ($1M general liability) · TX HUB Certified · SAM Registered · Minority-Owned</span>
+    <span>Insured ($1M general liability; COI on request) · TX HUB Certified · SAM Registered · Minority-Owned</span>
   </div>
 </footer>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
@@ -340,6 +372,8 @@ def render(meta, body):
 
 
 def out_file(path):
+    if path.endswith(".html"):
+        return ROOT / path.lstrip("/")
     rel = path.strip("/")
     return ROOT / (rel + "/index.html" if rel else "index.html")
 
@@ -360,6 +394,12 @@ def validate(built):
     errors = []
     paths = {m["path"] for _, m, _ in built}
     static = {"/request-a-quote/", "/thank-you/"}
+    for p in load_photos():
+        for k in ("file", "alt", "caption", "width", "height", "tags"):
+            if not p.get(k):
+                errors.append(f"photos.json: {p.get('file')} missing {k}")
+        if not (ROOT / "assets/img/projects" / p.get("file", "")).exists():
+            errors.append(f"photos.json: file not found {p.get('file')}")
     for name, meta, html_out in built:
         t, d = meta["title"], meta["description"]
         if not (20 <= len(t) <= 65):

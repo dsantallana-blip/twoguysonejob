@@ -288,3 +288,11 @@ footer{background:var(--charcoal);color:#C8C2B8;padding:56px 24px 36px}
 .dist-table th,.dist-table td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--fog)}
 .dist-table td{overflow-wrap:anywhere}
 .dist-table th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--silver)}
+
+/* Real project photo galleries (site-src/photos.json) */
+.pgallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.pfig{margin:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pfig .gbtn{height:240px}
+.pfig figcaption{font-size:14px;color:var(--iron);padding:10px 14px;line-height:1.5}
+.pcity{display:block;font-size:12px;color:var(--ash)}
+.gbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
