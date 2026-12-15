@@ -42,3 +42,17 @@ Not changed: `twoguysonejob.html` (301'd), `vercel.json`, the GBP, DNS, the Verc
 | Photo pipeline: `site-src/add_photos.py` (EXIF/GPS strip, 1600 px WebP), `site-src/photos.json`, `{{gallery:TAG\|Heading}}` on 14 service pages (hidden until photos exist); `seo/11-project-photos.md` | Prepare for real Houston photos | Tested with a synthetic image (rotation, GPS removed, address guard); test files removed |
 | Meta descriptions: "Free same-day quotes" → "Free quotes, usually same day" (3 pages) | Avoid overclaiming | Build OK |
 | Docs: CLAUDE.md, 06, 07 (GBP eligibility + phone recommendation with Google guideline quote), 09 (owner verification), 10 (Vercel regex/308 details) | Continuity | n/a |
+
+## 2026-12-14: PR #1 merged and deployed to production
+
+- Owner approved the merge. PR #1 merged into `main` (merge commit c2a8f30). Netlify deployed it to https://twoguysonejob.com.
+- Production checks passed:
+  - 18/18 sitemap URLs return 200 with a self-canonical and `index, follow`
+  - Playwright sweep: no JS errors, no horizontal overflow at 390 px
+  - GA4 `G-1VEKW4QYQM` only
+  - Netlify processes the quote form
+  - `/sitemap.xml` and `/robots.txt` return 200
+  - Legacy URLs 301 to their trailing-slash versions; `/book-online` → `/request-a-quote/`; `/twoguysonejob.html` → `/`
+  - `/roofing` returns 404 (custom page); `/seo/`, `/site-src/`, `/CLAUDE.md` and `/vercel.json` return 404
+  - `www` and `http` 301 to the https apex
+- Not yet done (owner): GSC sitemap submission and indexing requests (below), GA4 key events (from 12-15).
